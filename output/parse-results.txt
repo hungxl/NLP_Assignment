@@ -1,0 +1,831 @@
+COURSE ASSISTANT - PARSE RESULTS
+===============================
+
+Valid: 31
+Invalid: 3
+
+Q001 | Môn NLP có bao nhiêu tín chỉ?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (COURSE_Q
+      (COURSE_NP
+        (COURSE_N
+          Môn
+        )
+        (COURSE_NAME
+          NLP
+        )
+      )
+      có
+      (WH_AMOUNT
+        bao nhiêu
+      )
+      (COURSE_INFO_N
+        tín chỉ
+      )
+    )
+  )
+)
+
+Q002 | CO3085 có mấy tín chỉ?
+Status: VALID
+Parse tree:
+(S
+  (Q_WH
+    (NP
+      (COURSE_INFO_NP
+        (COURSE_NAME
+          CO3085
+        )
+      )
+    )
+    (V_NEED_NP
+      có
+    )
+    (WH_AMOUNT
+      mấy
+    )
+    (NP
+      (COURSE_INFO_NP
+        (COURSE_INFO_N
+          tín chỉ
+        )
+      )
+    )
+  )
+)
+
+Q003 | Môn học gồm những phần nào?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (COURSE_Q
+      (COURSE_N
+        Môn học
+      )
+      gồm
+      (DET
+        những
+      )
+      phần
+      (WH_OBJ
+        nào
+      )
+    )
+  )
+)
+
+Q004 | Tuần 3 học gì?
+Status: VALID
+Parse tree:
+(S
+  (Q_WH
+    (NP
+      (SCHEDULE_NP
+        (SCHEDULE_N
+          Tuần
+        )
+        (NUM
+          3
+        )
+      )
+    )
+    (VP
+      (VP_NO_ADV
+        (VP_NO_ADV_MODAL
+          (V
+            học
+          )
+        )
+      )
+    )
+    (WH_OBJ
+      gì
+    )
+  )
+)
+
+Q005 | Chương 4 học vào tuần nào?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (SCHEDULE_Q
+      (TOPIC_NP
+        (TOPIC_N
+          Chương
+        )
+        (NUM
+          4
+        )
+      )
+      học
+      vào
+      (SCHEDULE_N
+        tuần
+      )
+      (WH_OBJ
+        nào
+      )
+    )
+  )
+)
+
+Q006 | Chương nào nói về CFG?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_N
+        Chương
+      )
+      (WH_OBJ
+        nào
+      )
+      nói
+      về
+      (TOPIC_NAME
+        CFG
+      )
+    )
+  )
+)
+
+Q007 | PCFG được học ở đâu?
+Status: VALID
+Parse tree:
+(S
+  (Q_WH
+    (NP
+      (TOPIC_NP
+        (TOPIC_NAME
+          PCFG
+        )
+      )
+    )
+    (VP
+      (VP_NO_ADV
+        (MODAL
+          được
+        )
+        (VP_NO_ADV_MODAL
+          (V
+            học
+          )
+        )
+      )
+    )
+    (WH_LOC
+      ở đâu
+    )
+  )
+)
+
+Q008 | Chương nào nói về semantic grammar?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_N
+        Chương
+      )
+      (WH_OBJ
+        nào
+      )
+      nói
+      về
+      (TOPIC_NAME
+        semantic grammar
+      )
+    )
+  )
+)
+
+Q009 | L.O.2.5 là gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (LO_Q
+      (LO_NP
+        (LO_NP
+          (LO_ABBR
+            L.O
+          )
+          (NUM
+            2
+          )
+        )
+        (NUM
+          5
+        )
+      )
+      là
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q010 | L.O.4.2 liên quan đến nội dung nào?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (LO_Q
+      (LO_NP
+        (LO_NP
+          (LO_ABBR
+            L.O
+          )
+          (NUM
+            4
+          )
+        )
+        (NUM
+          2
+        )
+      )
+      liên quan
+      đến
+      (N
+        nội dung
+      )
+      (WH_OBJ
+        nào
+      )
+    )
+  )
+)
+
+Q011 | Bài tập lớn yêu cầu xây dựng những gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (ASSIGNMENT_Q
+      (ASSIGNMENT_N
+        Bài tập lớn
+      )
+      yêu cầu
+      (V
+        xây dựng
+      )
+      (WH_OBJ
+        những gì
+      )
+    )
+  )
+)
+
+Q012 | Phần I của bài tập lớn là gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (ASSIGNMENT_Q
+      (TOPIC_N
+        Phần
+      )
+      (ASSIGNMENT_PART
+        I
+      )
+      của
+      (ASSIGNMENT_N
+        bài tập lớn
+      )
+      là
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q013 | Bài tập lớn có phần hỏi đáp không?
+Status: VALID
+Parse tree:
+(S
+  (Q_YN
+    (NP
+      (ASSIGNMENT_NP
+        (ASSIGNMENT_N
+          Bài tập lớn
+        )
+      )
+    )
+    (VP
+      (VP_NO_ADV
+        (VP_NO_ADV_MODAL
+          (V_NEED_NP
+            có
+          )
+          (NP
+            (TOPIC_NP
+              (TOPIC_N
+                phần
+              )
+              (TOPIC_NAME
+                hỏi đáp
+              )
+            )
+          )
+        )
+      )
+    )
+    (PART_YN
+      không
+    )
+  )
+)
+
+Q014 | Có được dùng LLM/RAG không?
+Status: VALID
+Parse tree:
+(S
+  (Q_YN
+    Có
+    (VP_NO_ADV
+      (MODAL
+        được
+      )
+      (VP_NO_ADV_MODAL
+        (V_NEED_NP
+          dùng
+        )
+        (NP
+          (N_TYPE
+            (RULE_NAME
+              LLM
+            )
+          )
+          (MULTI_RELATION
+            hay
+          )
+          (N_TYPE
+            (RULE_NAME
+              RAG
+            )
+          )
+        )
+      )
+    )
+    không
+  )
+)
+
+Q015 | Quy định về sử dụng AI là gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (RULE_Q
+      (RULE_N
+        Quy định
+      )
+      về
+      sử dụng
+      (RULE_NAME
+        AI
+      )
+      là
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q016 | Midterm bao nhiêu phút?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (COURSE_Q
+      (COURSE_INFO_N
+        Midterm
+      )
+      (WH_AMOUNT
+        bao nhiêu
+      )
+      phút
+    )
+  )
+)
+
+Q017 | Final bao nhiêu phút?
+Status: VALID
+Parse tree:
+(S
+  (Q_WH
+    (NP
+      (COURSE_INFO_NP
+        (COURSE_INFO_N
+          Final
+        )
+      )
+    )
+    (WH_AMOUNT
+      bao nhiêu
+    )
+    (TIME_N
+      phút
+    )
+  )
+)
+
+Q018 | Tài liệu tham khảo về statistical NLP là gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (RESOURCE_Q
+      (RESOURCE_N
+        Tài liệu
+      )
+      tham khảo
+      về
+      (RESOURCE_NAME
+        statistical NLP
+      )
+      là
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q019 | Tài liệu nào liên quan đến Python NLP?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (RESOURCE_Q
+      (RESOURCE_N
+        Tài liệu
+      )
+      (WH_OBJ
+        nào
+      )
+      liên quan
+      đến
+      (RESOURCE_NAME
+        Python NLP
+      )
+    )
+  )
+)
+
+Q020 | Chương 12 nói về gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_NP
+        (TOPIC_N
+          Chương
+        )
+        (NUM
+          12
+        )
+      )
+      nói
+      về
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q021 | Chương nào học về reference?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_N
+        Chương
+      )
+      (WH_OBJ
+        nào
+      )
+      học
+      về
+      (TOPIC_NAME
+        reference
+      )
+    )
+  )
+)
+
+Q022 | Chương nào học về question answering?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_N
+        Chương
+      )
+      (WH_OBJ
+        nào
+      )
+      học
+      về
+      (TOPIC_NAME
+        question answering
+      )
+    )
+  )
+)
+
+Q023 | Chương nào học về selectional restriction?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_N
+        Chương
+      )
+      (WH_OBJ
+        nào
+      )
+      học
+      về
+      (TOPIC_NAME
+        selectional restriction
+      )
+    )
+  )
+)
+
+Q024 | Chương 10 có những phương pháp gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_NP
+        (TOPIC_N
+          Chương
+        )
+        (NUM
+          10
+        )
+      )
+      có
+      (DET
+        những
+      )
+      phương pháp
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q025 | Chương 11 có liên quan đến hỏi đáp không?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_NP
+        (TOPIC_N
+          Chương
+        )
+        (NUM
+          11
+        )
+      )
+      có
+      liên quan
+      đến
+      (TOPIC_NAME
+        hỏi đáp
+      )
+      (WH_PART
+        không
+      )
+    )
+  )
+)
+
+Q026 | Hôm nay ở TP.HCM có mưa không?
+Status: INVALID
+Reason: The sentence is not derivable from the CFG in output/grammar.txt.
+Farthest position: 0/7
+Stopped at token [0]: 'Hôm'
+Expected terminal(s): '#NUM#', 'AI', 'Anaphora', 'Augmented Grammar', 'CFG', 'CO3085', 'Centering', 'Còn', 'Có', 'Có được', 'Dependency Grammar', 'Features', 'Knowledge Representation', 'L.O', 'LLM', 'Local Discourse Context', 'Logical Form', 'NLP', 'Natural Language Processing', 'PCFG', 'POS Tagging', 'Question Answering', 'RAG', 'Reference', 'Selectional Restriction', 'Semantic Grammar', 'Semantic Network', 'Thematic Roles', 'Unification', 'WSD', 'Xử lý Ngôn ngữ Tự nhiên', 'ai', 'anh', 'assignment', 'bao giờ', 'btl', 'bài', 'bài tập', 'bài tập lớn', 'bạn', 'chương', 'chị', 'các', 'cái gì', 'cô', 'deadline', 'file', 'final', 'giáo viên', 'giảng viên', 'hạn chót', 'hạn cuối', 'họ', 'hỏi đáp', 'khi nào', 'khóa học', 'luật', 'lúc nào', 'midterm', 'môn', 'môn học', 'một', 'người', 'những', 'nó', 'nội dung', 'nội quy', 'parser', 'parsing', 'phút', 'phương pháp', 'phần', 'project', 'question answering', 'quy tắc', 'quy định', 'reference', 'selectional restriction', 'semantic grammar', 'sách', 'tháng', 'thầy', 'thời hạn', 'tuần', 'tài liệu', 'tài liệu tham khảo', 'tín chỉ', 'tôi', 'tại sao', 'vì sao'
+Required from state(s): ASSIGNMENT_N, CONTEXT_Q, COURSE_INFO_N, COURSE_N, COURSE_NAME, DEADLINE_N, DET, INSTRUCTOR_N, LO_ABBR, N, NUM, PRON, Q_YN, RESOURCE_N, RULE_N, RULE_NAME, SCHEDULE_N, TOPIC_N, TOPIC_NAME, WH_REASON, WH_SUBJ, WH_TIME
+Mismatch: 'Hôm' does not match any terminal available at this Earley chart position.
+Active production(s):
+  INSTRUCTOR_N -> • giảng viên
+  INSTRUCTOR_N -> • giáo viên
+  INSTRUCTOR_N -> • thầy
+  INSTRUCTOR_N -> • cô
+  RULE_NAME -> • LLM
+  RULE_NAME -> • RAG
+  RULE_NAME -> • AI
+  NUM -> • #NUM#
+
+Q027 | Ai là tổng thống của Pháp?
+Status: INVALID
+Reason: The sentence is not derivable from the CFG in output/grammar.txt.
+Farthest position: 1/6
+Stopped at token [1]: 'là'
+Expected terminal(s): 'bao nhiêu', 'bị', 'có', 'cần', 'của', 'dùng', 'dưới', 'gồm', 'hay', 'hoặc', 'học', 'kia', 'liên quan', 'làm', 'mấy', 'ngoài', 'như thế nào', 'nào', 'này', 'nói', 'nọ', 'sau', 'sẽ', 'sử dụng', 'tham khảo', 'trong', 'trên', 'trước', 'và', 'về', 'xuất', 'xây dựng', 'yêu cầu', 'đang', 'đã', 'được', 'đến', 'ấy'
+Required from state(s): ADV, DEM, MODAL, MULTI_RELATION, PREP, Q_WH, Q_YN, V, V_NEED_NP, WH_AMOUNT
+Mismatch: 'là' does not match any terminal available at this Earley chart position.
+Active production(s):
+  PREP -> • về
+  PREP -> • của
+  V -> • học
+  V -> • nói
+  V -> • làm
+  V -> • xây dựng
+  V -> • sử dụng
+  V -> • xuất
+
+Q028 | Hãy giải bài tập xác suất này giúp tôi.
+Status: INVALID
+Reason: The sentence is not derivable from the CFG in output/grammar.txt.
+Farthest position: 0/9
+Stopped at token [0]: 'Hãy'
+Expected terminal(s): '#NUM#', 'AI', 'Anaphora', 'Augmented Grammar', 'CFG', 'CO3085', 'Centering', 'Còn', 'Có', 'Có được', 'Dependency Grammar', 'Features', 'Knowledge Representation', 'L.O', 'LLM', 'Local Discourse Context', 'Logical Form', 'NLP', 'Natural Language Processing', 'PCFG', 'POS Tagging', 'Question Answering', 'RAG', 'Reference', 'Selectional Restriction', 'Semantic Grammar', 'Semantic Network', 'Thematic Roles', 'Unification', 'WSD', 'Xử lý Ngôn ngữ Tự nhiên', 'ai', 'anh', 'assignment', 'bao giờ', 'btl', 'bài', 'bài tập', 'bài tập lớn', 'bạn', 'chương', 'chị', 'các', 'cái gì', 'cô', 'deadline', 'file', 'final', 'giáo viên', 'giảng viên', 'hạn chót', 'hạn cuối', 'họ', 'hỏi đáp', 'khi nào', 'khóa học', 'luật', 'lúc nào', 'midterm', 'môn', 'môn học', 'một', 'người', 'những', 'nó', 'nội dung', 'nội quy', 'parser', 'parsing', 'phút', 'phương pháp', 'phần', 'project', 'question answering', 'quy tắc', 'quy định', 'reference', 'selectional restriction', 'semantic grammar', 'sách', 'tháng', 'thầy', 'thời hạn', 'tuần', 'tài liệu', 'tài liệu tham khảo', 'tín chỉ', 'tôi', 'tại sao', 'vì sao'
+Required from state(s): ASSIGNMENT_N, CONTEXT_Q, COURSE_INFO_N, COURSE_N, COURSE_NAME, DEADLINE_N, DET, INSTRUCTOR_N, LO_ABBR, N, NUM, PRON, Q_YN, RESOURCE_N, RULE_N, RULE_NAME, SCHEDULE_N, TOPIC_N, TOPIC_NAME, WH_REASON, WH_SUBJ, WH_TIME
+Mismatch: 'Hãy' does not match any terminal available at this Earley chart position.
+Active production(s):
+  INSTRUCTOR_N -> • giảng viên
+  INSTRUCTOR_N -> • giáo viên
+  INSTRUCTOR_N -> • thầy
+  INSTRUCTOR_N -> • cô
+  RULE_NAME -> • LLM
+  RULE_NAME -> • RAG
+  RULE_NAME -> • AI
+  NUM -> • #NUM#
+
+Q029 | Chương 4 nói về gì?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (TOPIC_Q
+      (TOPIC_NP
+        (TOPIC_N
+          Chương
+        )
+        (NUM
+          4
+        )
+      )
+      nói
+      về
+      (WH_OBJ
+        gì
+      )
+    )
+  )
+)
+
+Q030 | Nó có liên quan đến parsing không?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (CONTEXT_Q
+      (PRON
+        Nó
+      )
+      có
+      liên quan
+      đến
+      (TOPIC_NAME
+        parsing
+      )
+      (WH_PART
+        không
+      )
+    )
+  )
+)
+
+Q031 | Chương 11 có hỏi đáp không?
+Status: VALID
+Parse tree:
+(S
+  (Q_YN
+    (NP
+      (TOPIC_NP
+        (TOPIC_N
+          Chương
+        )
+        (NUM
+          11
+        )
+      )
+    )
+    có
+    (NP
+      (TOPIC_NP
+        (TOPIC_NAME
+          hỏi đáp
+        )
+      )
+    )
+    không
+  )
+)
+
+Q032 | Còn chương sau?
+Status: VALID
+Parse tree:
+(S
+  (DOMAIN_Q
+    (CONTEXT_Q
+      Còn
+      (TOPIC_N
+        chương
+      )
+      (DEM
+        sau
+      )
+    )
+  )
+)
+
+Q033 | Bài tập lớn có phần parser không?
+Status: VALID
+Parse tree:
+(S
+  (Q_YN
+    (NP
+      (N_TYPE
+        (ASSIGNMENT_N
+          Bài tập lớn
+        )
+      )
+    )
+    có
+    (NP
+      (TOPIC_NP
+        (TOPIC_N
+          phần
+        )
+        (TOPIC_NAME
+          parser
+        )
+      )
+    )
+    không
+  )
+)
+
+Q034 | Phần này cần xuất file gì?
+Status: VALID
+Parse tree:
+(S
+  (Q_WH
+    (NP
+      (TOPIC_NP
+        (TOPIC_N
+          Phần
+        )
+        (DEM
+          này
+        )
+      )
+    )
+    (VP
+      (VP_NO_ADV
+        (MODAL
+          cần
+        )
+        (VP_NO_ADV_MODAL
+          (V
+            xuất
+          )
+          (NP
+            (N
+              file
+            )
+          )
+        )
+      )
+    )
+    (WH_OBJ
+      gì
+    )
+  )
+)

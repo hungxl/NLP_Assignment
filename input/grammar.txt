@@ -1,0 +1,81 @@
+#########################
+# Grammar
+#######################
+
+# Top-level Question Rules
+S -> Q_YN | Q_WH | Q_ALT | Q_TAG
+
+# 1. Yes/No Questions
+Q_YN -> NP VP PART_YN
+Q_YN -> 'có' NP VP 'không'
+Q_YN -> 'có được' VP 'không'
+
+
+# 2. Wh-Questions (In-situ vs. Fronted)
+Q_WH -> WH_SUBJ VP                  # Ai đang đi? (Who is going?)
+Q_WH -> NP VP WH_OBJ                # Bạn mua cái gì? (What did you buy?)
+Q_WH -> NP 'nào' VP                 # Phần nào nói về nlp? (Which)
+Q_WH -> NP VP WH_LOC                # Anh ấy sống ở đâu? (Where does he live?)
+Q_WH -> NP VP WH_TIME               # Khi nào tàu chạy? / Tàu chạy khi nào?
+Q_WH -> WH_TIME NP VP
+Q_WH -> WH_REASON NP VP             # Tại sao bạn khóc? (Why are you crying?)
+Q_WH -> NP 'như thế nào'            # Thời tiết hôm nay như thế nào? (How is the weather?)
+
+# 3. Alternative Questions
+Q_ALT -> NP VP 'hay' VP             # Bạn uống trà hay cà phê? (Do you drink tea or coffee?)
+Q_ALT -> NP V NP 'hay' NP
+
+# 4. Tag Questions
+Q_TAG -> NP VP PART_TAG             # Hôm nay trời mưa, phải không?
+
+# Phrase Structure Rules
+NP -> PRON | N_TYPE | DET CLF N_TYPE | COURSE_INFO_NP | SCHEDULE_NP | TOPIC_NP | SCHEDULE_NP | NP PP | NP DEM
+VP -> MODAL VP | V | V PP | V NP | ADV V | ADV V NP
+PP -> PREP NP
+
+N_TYPE -> ASSIGNMENT_N | DEADLINE_N | RESOURCE_N | RULE_N | INSTRUCTOR_N | N
+
+COURSE_INFO_NP -> COURSE_INFO_N | COURSE_INFO_N COURSE_NAME | COURSE_NAME
+SCHEDULE_NP -> SCHEDULE_N | SCHEDULE_N NUM 
+TOPIC_NP -> TOPIC_N | TOPIC_N NUM | TOPIC_N TOPIC_NAME | TOPIC_NAME
+LO_NP -> LO_ABBR | LO_NP '.' NUM
+
+#########################
+# LEXICON
+#######################
+
+
+# Course and assignment entities
+COURSE_NAME -> 'NLP' | 'CO3085' | 'Natural Language Processing' | 'Xử lý Ngôn ngữ Tự nhiên'
+COURSE_INFO_N -> 'tín chỉ' | 'môn học' | 'khóa học' | 'midterm' | 'final'
+SCHEDULE_N -> "tuần" | "tháng"
+TOPIC_N -> "chương" | "phần"
+TOPIC_NAME -> 'CFG' | 'PCFG' | 'Dependency Grammar' | 'Features' | 'Augmented Grammar'| 'Unification' | 'POS Tagging' | 'Logical Form' | 'Thematic Roles' | 'Selectional Restriction' | 'Semantic Network' | 'WSD' | 'Semantic Grammar' | 'Knowledge Representation' | 'Question Answering' | 'Local Discourse Context' | 'Reference' | 'Anaphora' | 'Centering'
+ASSIGNMENT_N -> 'bài tập' | 'bài tập lớn' | 'assignment' | 'project' | 'btl'
+DEADLINE_N -> 'thời hạn' | 'deadline' | 'hạn cuối' | 'hạn chót'
+RESOURCE_N -> 'tài liệu' | 'sách'
+RULE_N -> 'quy định' | 'luật' | 'quy tắc' | 'nội quy'
+INSTRUCTOR_N -> 'giảng viên' | 'giáo viên' | 'thầy' | 'cô'
+LO_ABBR -> 'L.O'
+
+PRON -> 'tôi' | 'bạn' | 'anh' | 'chị' | 'nó' | 'họ'
+N -> 'nội dung' | 'phương pháp' | 'người' | 'file' | 'phút'  
+CLF -> 'quyển' | 'cái' | 'con' | 'chiếc'
+DET -> 'một' | 'những' | 'các' | NUM
+DEM -> 'này' | 'kia' | 'ấy' | 'nọ'
+MODAL -> 'có' | 'cần' | 'yêu cầu'
+V ->  'có' | 'là' | 'gồm' | 'học' | 'nói' | 'là' | 'làm' | 'dùng' | 'xây dựng' | 'sử dụng' | 'liên quan' | 'tham khảo' | 'xuất'
+ADV -> 'đang' | 'đã' | 'sẽ'
+PREP -> 'đến' | 'trên' | 'dưới' | 'trước' | 'sau' | 'trong' | 'ngoài' | 'về' | 'của'
+NUM -> '#NUM#'
+
+
+
+# Interrogative Words & Particles
+WH_SUBJ -> 'ai' | 'cái gì'
+WH_OBJ -> 'ai' | 'gì' | 'cái gì' | 'những gì' | 'bao nhiêu'
+WH_LOC -> 'đâu' | 'ở đâu'
+WH_TIME -> 'khi nào' | 'bao giờ' | 'lúc nào' | SCHEDULE_N 'nào'
+WH_REASON -> 'tại sao' | 'vì sao'
+PART_YN -> 'không' | 'à' | 'hả' | 'chưa'
+PART_TAG -> 'phải không' | 'đúng không' | 'nhỉ'

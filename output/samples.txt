@@ -1,0 +1,30 @@
+001 | CO3085 sẽ bị xây dựng phút phải không.
+002 | Còn phần trước.
+003 | Có bài tập lớn xây dựng ngoài L.O 7 không.
+004 | Có được làm không.
+005 | Có được nói AI hay AI chưa.
+006 | L.O 11 là nào.
+007 | L.O 5 3 đến phương pháp trên mấy tuần.
+008 | L.O 8 2 11 là bao nhiêu.
+009 | L.O 9 là những gì.
+010 | assignment sử dụng đến tín chỉ kia đúng không.
+011 | bao giờ L.O 8 cần nói.
+012 | btl III sẽ bị liên quan quy định nào.
+013 | bạn nào sẽ tham khảo phương pháp đến chị.
+014 | chương trên học vào tháng gì.
+015 | giáo viên hay tín chỉ ngoài L.O 5 có đã yêu cầu xây dựng không.
+016 | luật LLM có tháng ấy đến chương 5 ngoài tài liệu và tài liệu không.
+017 | nó đang xây dựng về chương dưới đúng không.
+018 | nội quy dưới sử dụng nhỉ.
+019 | phút nào đang yêu cầu xây dựng của sách.
+020 | phần 8 làm về LLM và final nhỉ.
+021 | phần những gì học về Anaphora.
+022 | phần nọ tham khảo bao nhiêu nội dung.
+023 | phần question answering gồm 8 quyển sách ở đâu.
+024 | project của Xử lý Ngôn ngữ Tự nhiên mấy giờ.
+025 | project sẽ cần sử dụng của tuần 6 nhỉ.
+026 | tài liệu dùng bao nhiêu chương 9.
+027 | tài liệu tham khảo gì liên quan đến statistical NLP.
+028 | tôi có làm không.
+029 | vì sao L.O 12 yêu cầu dùng nội dung.
+030 | vì sao phần dưới yêu cầu có bạn.

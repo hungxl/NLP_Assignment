@@ -1,0 +1,34 @@
+# Course and assignment entities
+COURSE_NAME -> 'NLP' | 'CO3085' | 'Natural Language Processing' | 'Xử lý Ngôn ngữ Tự nhiên'
+COURSE_INFO_N -> 'tín chỉ' | 'môn học' | 'khóa học' | 'midterm' | 'final'
+SCHEDULE_N -> "tuần" | "tháng"
+TOPIC_N -> "chương" | "phần"
+TOPIC_NAME -> 'CFG' | 'PCFG' | 'Dependency Grammar' | 'Features' | 'Augmented Grammar'| 'Unification' | 'POS Tagging' | 'Logical Form' | 'Thematic Roles' | 'Selectional Restriction' | 'Semantic Network' | 'WSD' | 'Semantic Grammar' | 'Knowledge Representation' | 'Question Answering' | 'Local Discourse Context' | 'Reference' | 'Anaphora' | 'Centering'
+ASSIGNMENT_N -> 'bài tập' | 'bài tập lớn' | 'assignment' | 'project' | 'btl'
+DEADLINE_N -> 'thời hạn' | 'deadline' | 'hạn cuối' | 'hạn chót'
+RESOURCE_N -> 'tài liệu' | 'sách'
+RULE_N -> 'quy định' | 'luật' | 'quy tắc' | 'nội quy'
+INSTRUCTOR_N -> 'giảng viên' | 'giáo viên' | 'thầy' | 'cô'
+LO_ABBR -> 'L.O'
+
+PRON -> 'tôi' | 'bạn' | 'anh' | 'chị' | 'nó' | 'họ'
+N -> 'nội dung' | 'phương pháp' | 'người' | 'file' | 'phút'  
+CLF -> 'quyển' | 'cái' | 'con' | 'chiếc'
+DET -> 'một' | 'những' | 'các' | NUM
+DEM -> 'này' | 'kia' | 'ấy' | 'nọ'
+MODAL -> 'có' | 'cần' | 'yêu cầu'
+V ->  'có' | 'là' | 'gồm' | 'học' | 'nói' | 'là' | 'làm' | 'dùng' | 'xây dựng' | 'sử dụng' | 'liên quan' | 'tham khảo' | 'xuất'
+ADV -> 'đang' | 'đã' | 'sẽ'
+PREP -> 'đến' | 'trên' | 'dưới' | 'trước' | 'sau' | 'trong' | 'ngoài' | 'về' | 'của'
+NUM -> '#NUM#'
+
+
+
+# Interrogative Words & Particles
+WH_SUBJ -> 'ai' | 'cái gì'
+WH_OBJ -> 'ai' | 'gì' | 'cái gì' | 'những gì' | 'bao nhiêu'
+WH_LOC -> 'đâu' | 'ở đâu'
+WH_TIME -> 'khi nào' | 'bao giờ' | 'lúc nào' | SCHEDULE_N 'nào'
+WH_REASON -> 'tại sao' | 'vì sao'
+PART_YN -> 'không' | 'à' | 'hả' | 'chưa'
+PART_TAG -> 'phải không' | 'đúng không' | 'nhỉ'

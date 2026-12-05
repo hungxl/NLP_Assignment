@@ -1,0 +1,175 @@
+#########################
+# Grammar
+#######################
+
+# Top-level Question Rules
+S -> DOMAIN_Q | Q_YN | Q_WH | Q_TAG
+
+# Course Assistant domain
+DOMAIN_Q -> COURSE_Q | SCHEDULE_Q | TOPIC_Q | LO_Q
+DOMAIN_Q -> ASSIGNMENT_Q | RULE_Q | RESOURCE_Q | CONTEXT_Q
+
+# 1. Yes/No Questions
+Q_YN -> NP VP PART_YN
+Q_YN -> 'Có' NP VP 'không'
+Q_YN -> 'Có' VP_NO_ADV 'không'
+Q_YN -> NP 'có' VP 'không'
+Q_YN -> NP 'có' NP 'không'
+Q_YN -> 'Có' NP VP 'không'
+Q_YN -> 'Có được' VP 'không'
+Q_YN -> NP 'đã' VP 'chưa'
+
+# 2. Wh-Questions
+Q_WH -> WH_SUBJ VP
+Q_WH -> NP VP WH_OBJ
+Q_WH -> NP 'nào' VP
+Q_WH -> NP VP WH_LOC
+Q_WH -> NP VP WH_TIME
+Q_WH -> NP WH_AMOUNT TIME_N
+Q_WH -> NP V_NEED_NP WH_AMOUNT NP
+Q_WH -> WH_TIME NP VP
+Q_WH -> WH_REASON NP VP
+Q_WH -> NP 'như thế nào'
+
+# 3. Alternative Questions
+Q_ALT -> NP VP 'hay' VP
+Q_ALT -> NP V NP 'hay' NP
+
+# 4. Tag Questions
+Q_TAG -> NP VP PART_TAG
+
+# Phrase Structure Rules
+NP -> PRON | N_TYPE | DET CLF N_TYPE | COURSE_INFO_NP
+NP -> SCHEDULE_NP | TOPIC_NP | LO_NP | ASSIGNMENT_NP
+NP -> RESOURCE_NP | RULE_NP | CONTEXT_NP | N | NP PP | NP DEM
+NP -> N_TYPE MULTI_RELATION N_TYPE
+
+VP -> ADV VP_NO_ADV | VP_NO_ADV
+VP_NO_ADV -> MODAL VP_NO_ADV_MODAL | VP_NO_ADV_MODAL
+VP_NO_ADV_MODAL -> V PP | V NP | V_NEED_NP NP | V
+PP -> PREP NP
+
+N_TYPE -> ASSIGNMENT_N | DEADLINE_N | RESOURCE_N | RULE_N
+N_TYPE -> INSTRUCTOR_N | COURSE_INFO_N
+N_TYPE -> RULE_NAME
+
+COURSE_INFO_NP -> COURSE_INFO_N | COURSE_INFO_N COURSE_NAME | COURSE_NAME
+SCHEDULE_NP -> SCHEDULE_N DEM | SCHEDULE_N NUM
+TOPIC_NP -> TOPIC_N DEM | TOPIC_N NUM | TOPIC_N TOPIC_NAME | TOPIC_NAME
+LO_NP -> LO_NP NUM | LO_ABBR NUM    # L.0.12.5 will initially be tokenized to ["L.0", 12, 5]
+
+COURSE_NP -> COURSE_N COURSE_NAME | COURSE_NAME
+ASSIGNMENT_NP -> ASSIGNMENT_N | ASSIGNMENT_N ASSIGNMENT_PART
+RESOURCE_NP -> RESOURCE_N | RESOURCE_N RESOURCE_NAME
+RULE_NP -> RULE_N | RULE_N RULE_NAME
+CONTEXT_NP -> PRON | TOPIC_N DEM
+
+# Course information questions
+COURSE_Q -> COURSE_NP 'có' WH_AMOUNT COURSE_INFO_N
+COURSE_Q -> COURSE_N 'gồm' DET 'phần' WH_OBJ
+COURSE_Q -> COURSE_INFO_N WH_AMOUNT 'phút'
+
+# Schedule questions
+SCHEDULE_Q -> SCHEDULE_NP 'học' WH_OBJ
+SCHEDULE_Q -> TOPIC_NP 'học' 'vào' SCHEDULE_N WH_OBJ
+SCHEDULE_Q -> TOPIC_NP 'học' 'ở' SCHEDULE_N WH_OBJ
+
+# Topic questions
+TOPIC_Q -> TOPIC_N WH_OBJ 'nói' 'về' TOPIC_NAME
+TOPIC_Q -> TOPIC_N WH_OBJ 'học' 'về' TOPIC_NAME
+TOPIC_Q -> TOPIC_NAME 'được' 'học' 'ở' WH_LOC
+TOPIC_Q -> TOPIC_NP 'nói' 'về' WH_OBJ
+TOPIC_Q -> TOPIC_NP 'có' DET 'phương pháp' WH_OBJ
+TOPIC_Q -> TOPIC_NP 'có' 'liên quan' 'đến' TOPIC_NAME WH_PART
+TOPIC_Q -> TOPIC_NP 'có' 'liên quan' 'đến' TOPIC_NAME
+TOPIC_Q -> TOPIC_NP 'có' 'hỏi đáp' WH_PART
+
+# Learning outcome questions
+LO_Q -> LO_NP 'là' WH_OBJ
+LO_Q -> LO_NP 'liên quan' 'đến' N WH_OBJ
+
+# Assignment questions
+ASSIGNMENT_Q -> ASSIGNMENT_N 'yêu cầu' V WH_OBJ
+ASSIGNMENT_Q -> TOPIC_N ASSIGNMENT_PART 'của' ASSIGNMENT_N 'là' WH_OBJ
+ASSIGNMENT_Q -> ASSIGNMENT_N 'có' TOPIC_N ASSIGNMENT_TOPIC WH_PART
+ASSIGNMENT_Q -> ASSIGNMENT_N 'có' TOPIC_N ASSIGNMENT_N WH_PART
+
+# Rule questions
+RULE_Q -> 'Có' 'được' V RULE_NAMES WH_PART
+RULE_Q -> RULE_N 'về' 'sử dụng' RULE_NAME 'là' WH_OBJ
+RULE_NAMES -> RULE_NAME | RULE_NAME 'hay' RULE_NAME
+
+# Resource questions
+RESOURCE_Q -> RESOURCE_N 'tham khảo' 'về' RESOURCE_NAME 'là' WH_OBJ
+RESOURCE_Q -> RESOURCE_N WH_OBJ 'liên quan' 'đến' RESOURCE_NAME
+
+# Context-dependent questions
+CONTEXT_Q -> PRON 'có' 'liên quan' 'đến' TOPIC_NAME WH_PART
+CONTEXT_Q -> 'Còn' TOPIC_N DEM
+CONTEXT_Q -> CONTEXT_NP 'cần' 'xuất' 'file' WH_OBJ
+
+#########################
+# LEXICON
+#########################
+
+# Course and assignment entities
+COURSE_NAME -> 'NLP' | 'CO3085' | 'Natural Language Processing' | 'Xử lý Ngôn ngữ Tự nhiên'
+COURSE_N -> 'môn' | 'môn học' | 'khóa học'
+COURSE_INFO_N -> 'tín chỉ' | 'midterm' | 'final'
+ASSIGNMENT_N -> 'bài tập' | 'bài tập lớn' | 'assignment' | 'project' | 'btl'
+ASSIGNMENT_PART -> 'I' | 'II' | 'III' | 'IV'
+ASSIGNMENT_PART -> 'Phần I' | 'Phần II' | 'Phần III' | 'Phần IV'
+ASSIGNMENT_TOPIC -> 'hỏi đáp' | 'parser' | 'Grammar and Parser'
+ASSIGNMENT_TOPIC -> 'Semantic Interpretation and QA'
+
+# Schedule entities
+SCHEDULE_N -> 'tuần' | 'tháng'
+
+# Topic entities
+TOPIC_N -> 'chương' | 'phần'
+TOPIC_NAME -> 'CFG' | 'PCFG' | 'Dependency Grammar' | 'Features'
+TOPIC_NAME -> 'Augmented Grammar' | 'Unification' | 'POS Tagging' | 'Logical Form'
+TOPIC_NAME -> 'Thematic Roles' | 'Selectional Restriction' | 'Semantic Network'
+TOPIC_NAME -> 'WSD' | 'Semantic Grammar' | 'Knowledge Representation'
+TOPIC_NAME -> 'Question Answering' | 'Local Discourse Context' | 'Reference'
+TOPIC_NAME -> 'Anaphora' | 'Centering'
+TOPIC_NAME -> 'semantic grammar' | 'question answering' | 'reference'
+TOPIC_NAME -> 'selectional restriction' | 'hỏi đáp' | 'parsing' | 'parser'
+
+# Learning outcome entities
+LO_ABBR -> 'L.O'
+
+# Resource and rule entities
+DEADLINE_N -> 'thời hạn' | 'deadline' | 'hạn cuối' | 'hạn chót'
+RESOURCE_N -> 'tài liệu' | 'tài liệu tham khảo' | 'sách'
+RESOURCE_NAME -> 'statistical NLP' | 'Python NLP'
+RULE_N -> 'quy định' | 'luật' | 'quy tắc' | 'nội quy'
+RULE_NAME -> 'LLM' | 'RAG' | 'AI'
+INSTRUCTOR_N -> 'giảng viên' | 'giáo viên' | 'thầy' | 'cô'
+
+# General lexicon
+PRON -> 'tôi' | 'bạn' | 'anh' | 'chị' | 'nó' | 'họ'
+N -> 'nội dung' | 'bài' | 'phương pháp' | 'người' | 'file' | 'phút'
+CLF -> 'quyển' | 'cái' | 'con' | 'chiếc'
+DET -> 'một' | 'những' | 'các' | NUM
+DEM -> 'này' | 'kia' | 'ấy' | 'nọ' | 'này' | 'trên' | 'dưới' | 'trước' | 'sau'
+MODAL -> 'được' | 'cần' | 'yêu cầu' | 'bị'
+V_NEED_NP -> 'có' | 'gồm' | 'dùng' | 'liên quan' | 'tham khảo'
+V -> 'học' | 'nói' | 'làm' | 'xây dựng' | 'sử dụng' | 'xuất'
+ADV -> 'đang' | 'đã' | 'sẽ'
+PREP -> 'đến' | 'trong' | 'ngoài' | 'về' | 'của'
+TIME_N -> 'giờ' | 'phút' | 'ngày' | SCHEDULE_N
+NAME -> 'nlp' | 'NLP' | 'CO3085' | 'Natural Language Processing' | 'Xử lý Ngôn ngữ Tự nhiên'
+NUM -> '#NUM#'
+MULTI_RELATION -> 'hay' | 'và' | 'hoặc'
+
+# Interrogative Words & Particles
+WH_SUBJ -> 'ai' | 'cái gì'
+WH_OBJ -> 'gì' | 'cái gì' | 'những gì' | 'bao nhiêu' | 'nào' | 'mấy'
+WH_LOC -> 'đâu' | 'ở đâu'
+WH_TIME -> 'khi nào' | 'bao giờ' | 'lúc nào' | SCHEDULE_N 'nào'
+WH_REASON -> 'tại sao' | 'vì sao'
+WH_AMOUNT -> 'bao nhiêu' | 'mấy'
+WH_PART -> 'không' | 'à' | 'hả' | 'chưa'
+PART_YN -> 'không' | 'à' | 'hả' | 'chưa'
+PART_TAG -> 'phải không' | 'đúng không' | 'nhỉ'
